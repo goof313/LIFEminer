@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.4
+- Pearl: several kernels per GPU, selftested and timed at start; the fastest is kept
+  - CMP 30HX/40HX: integer-multiply kernel (dp4a is throttled on CMP): 0.32 -> 2.2 TH/s (30HX), 0.51 -> 3.3 TH/s (40HX)
+  - RTX A-series / RTX 30-50: int8 tensor-core kernel (mma.sync m16n8k32, cp.async, ldmatrix): 1.58 -> 7.4 TH/s (A400)
+- New options `--pearl-kernel`, `--pearl-tensor`
+- Quantus and Monero unchanged
+
 ## 0.7.0
 - **Pearl (PRL, pearlhash)** on NVIDIA GPUs (`-a pearl`), dev fee 0.9 %
   - official Pearl code for commitments, noise and proofs; every share verified before submit

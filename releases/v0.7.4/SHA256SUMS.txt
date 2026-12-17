@@ -1,0 +1,4 @@
+56ad24ea39b984e8999519119f978a4731e7ee7e415d9a6102e1df55f5b2f072  LIFEminer-Setup-0.7.4.exe
+3ba48f1f469ebd06cd9ecfb3fc0c31884f6b723b862e8632a3d050a75ee399dd  lifeminer-0.7.4-linux-x64.tar.gz
+abead2ee385f59b7fc1f786d7145e94b5c2bc8dc05326d85b90efcf2a03eff46  lifeminer-0.7.4-windows-x64.zip
+cadfaef94a22d6e9865eb31b7a65d9e09ce09ca3557440b9bc0a7dae64efc4d6  lifeminer-0.7.4.tar.gz

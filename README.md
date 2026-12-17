@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="releases/v0.7.0"><img alt="download v0.7.0" src="https://img.shields.io/badge/download-v0.7.0-2ea043?style=for-the-badge"></a>
+<a href="releases/v0.7.4"><img alt="download v0.7.4" src="https://img.shields.io/badge/download-v0.7.4-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -25,6 +25,7 @@ Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tun
 - **GPUs:** works on every NVIDIA card from the CMP 30HX/40HX and RTX 20 series up; no tensor cores are needed.
 - **Startup check:** each GPU's kernels are checked against the official Pearl code before mining.
 - **Every share is verified before it's sent:** it's rebuilt and checked with the official Pearl verifier, so bad shares never reach the pool.
+- **Picks the fastest kernel per GPU at startup:** integer-multiply kernels on CMP cards, which beat dp4a there because the CMP firmware throttles it, and int8 tensor cores on RTX / A-series cards. Measured: CMP 30HX 2.2 TH/s, CMP 40HX 3.3 TH/s, RTX A400 7.4 TH/s.
 - **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. *Pearl runs on Linux and HiveOS for now; Windows support comes in a later release.*
 
 **Monero:** RandomX fast mode with JIT, huge/large pages, hardware AES, and thread pinning.
@@ -32,22 +33,22 @@ LIFEminer checks itself against the official RandomX test vector on every start,
 
 ## Download
 
-Latest: **v0.7.0** ([release notes](releases/v0.7.0/RELEASE_NOTES.md)). Click a file to download it:
+Latest: **v0.7.4** ([release notes](releases/v0.7.4/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| [`LIFEminer-Setup-0.7.0.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/LIFEminer-Setup-0.7.0.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| [`lifeminer-0.7.0-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0-windows-x64.zip) | Windows portable |
-| [`lifeminer-0.7.0-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| [`lifeminer-0.7.0.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0.tar.gz) | HiveOS custom miner |
-| [`SHA256SUMS.txt`](releases/v0.7.0/SHA256SUMS.txt) | Checksums |
+| [`LIFEminer-Setup-0.7.4.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/LIFEminer-Setup-0.7.4.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.7.4-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.7.4-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.7.4.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.7.4/SHA256SUMS.txt) | Checksums |
 
 Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-0.7.0.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.7.4.exe`, or unzip the portable zip.
 2. Edit `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -56,7 +57,7 @@ Older versions are on the [Releases](../../releases) page.
 
 ### Linux
 ```bash
-tar xzf lifeminer-0.7.0-linux-x64.tar.gz && cd lifeminer-0.7.0-linux
+tar xzf lifeminer-0.7.4-linux-x64.tar.gz && cd lifeminer-0.7.4-linux
 nano start-monero.sh          # put in your wallet
 ./start-monero.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -69,7 +70,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
@@ -97,6 +98,7 @@ lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
 |---|---|
 | `-a, --algo` | `quantus` (default), `pearl` (also `pearlhash`, `prl`), or `rx/0` (also `monero`, `xmr`, `randomx`) |
 | `--proto-debug` | Print the pool traffic (send this when a pool has trouble) |
+| `--pearl-kernel NAME` | Pearl: force a kernel (e.g. `imad`, `mma3`); default is the fastest per GPU |
 | `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
 | `-d 0,2,3` | Quantus: GPUs to use |
 | `-t N` | Monero: CPU threads (default: one per 2 MB of L3 cache) |
