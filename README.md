@@ -1,124 +1,99 @@
-# LIFEminer
+<p align="center">
+  <img src="lifeminer-logo.png" alt="LIFEminer: Quantus GPU, Monero CPU, for Windows, Linux and HiveOS" width="860">
+</p>
 
-**NVIDIA GPU miner for Quantus (QTC)**: self-tuning, HiveOS-ready, 1.5% dev fee.
-
-- Built for **CMP 30HX / 40HX** and **RTX 20 / 30 / 40 / 50** series
-- **Self-tuner:** carries 32 kernel versions and keeps testing them while it mines, switching to whatever is fastest on each of your GPUs
-- **Self-test on startup:** every GPU is checked against the official Quantus test vectors before mining, and every share is verified on the CPU before it is sent
-- Works with **Kryptex** and **Suprnova** Quantus pools
-- One small Linux binary, no CUDA toolkit needed (NVIDIA driver 525 or newer)
+<p align="center">
+<a href="../../releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/goof313/LIFEminer?label=download&style=for-the-badge"></a>
+<img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
+</p>
 
 ---
+
+## Algorithms
+
+| Coin | Algorithm | Hardware | Dev fee | `-a` value |
+|---|---|---|---|---|
+| **Quantus (QTC)** | QPoW (Poseidon2) | NVIDIA GPU | 1.5 % | `quantus` |
+| **Monero (XMR)** | RandomX | CPU (x86-64) | 0.9 % | `rx/0` |
+
+**Quantus GPUs:** CMP 30HX / 40HX / 50HX, RTX 20 / 30 / 40 / 50 series, RTX A-series.
+The NVIDIA driver is enough (no CUDA toolkit needed).
+Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tune.txt`.
+
+**Monero:** RandomX fast mode with JIT, huge/large pages, hardware AES, and thread pinning.
+LIFEminer checks itself against the official RandomX test vector on every start, and verifies its dataset after every seed change.
 
 ## Download
 
-Get the latest `lifeminer-X.Y.Z.tar.gz` from the **[Releases](../../releases)** page.
+Get the files from **[Releases](../../releases/latest)**:
 
----
-
-## HiveOS setup
-
-### 1. Add your QTC wallet
-**Wallets → Add Wallet**
-- Coin: `QTC`
-- Address: your Quantus wallet address
-
-### 2. Create a flight sheet
-**Flight Sheets → Create**
-- Coin: `QTC`
-- Wallet: your QTC wallet
-- Pool: **Configure in miner**
-- Miner: **Custom**, then click **Setup Miner Config**
-
-| Field | Value |
+| File | For |
 |---|---|
-| Miner name | fills in automatically from the URL |
-| Installation URL | link to `lifeminer-X.Y.Z.tar.gz` from the latest release (right-click the file on the Releases page → Copy link) |
-| Hash algorithm | `quantus` |
-| Wallet and worker template | `%WAL%.%WORKER_NAME%` |
-| Pool URL | `qtc.kryptex.network:7049` |
-| Pass | `x` |
-| Extra config arguments | leave empty |
+| `LIFEminer-Setup-<ver>.exe` | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| `lifeminer-<ver>-windows-x64.zip` | Windows portable |
+| `lifeminer-<ver>-linux-x64.tar.gz` | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| `lifeminer-<ver>.tar.gz` | HiveOS custom miner |
+| `SHA256SUMS.txt` | Checksums |
 
-Click **Apply Changes**, then **Create Flight Sheet**, and apply it to your rigs.
+## Quick start
 
-### 3. Check that it's working
-Open **Hive Shell** and run `miner`. You should see:
-1. `selftest PASSED` for every GPU
-2. `pool: logged in`
-3. `accepted` shares
+### Windows
+1. Run `LIFEminer-Setup-<ver>.exe`, or unzip the portable zip.
+2. Edit `start-monero.bat` or `start-quantus.bat` and put in your wallet.
+3. Double-click the file. The installer also adds Start-menu shortcuts.
 
-Press `Ctrl+A` then `D` to leave the miner screen without stopping it.
+> Windows Defender flags almost every miner. If `lifeminer.exe` disappears, add the LIFEminer folder as an exclusion.
+> For full Monero speed, run `start-monero.bat` once as Administrator (this grants large pages), then reboot.
 
----
-
-## Pools
-
-| Pool | Address |
-|---|---|
-| Kryptex | `stratum+tcp://qtc.kryptex.network:7049` |
-| Suprnova | `stratum+tcp://quantus.suprnova.cc:7071` |
-
-TLS ports are not supported yet; use the `stratum+tcp` ports above.
-
----
-
-## Linux (without HiveOS)
-
+### Linux
 ```bash
-tar xzf lifeminer-X.Y.Z.tar.gz
-cd lifeminer
-./lifeminer -a quantus -o stratum+tcp://qtc.kryptex.network:7049 -u YOUR_QTC_WALLET.rig1 -p x
+tar xzf lifeminer-<ver>-linux-x64.tar.gz && cd lifeminer-<ver>-linux
+nano start-monero.sh          # put in your wallet
+./start-monero.sh
+# or install to /opt/lifeminer, with an optional systemd service:
+sudo ./install.sh --service
 ```
 
----
+### HiveOS
+Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 
-## Options
+| Field | Quantus | Monero |
+|---|---|---|
+| Miner name | `lifeminer` | `lifeminer` |
+| Installation URL | `https://github.com/goof313/LIFEminer/releases/download/v<ver>/lifeminer-<ver>.tar.gz` | same |
+| Hash algorithm | `quantus` | `randomx` |
+| Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
+| Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
+| Pass | `x` | `%WORKER_NAME%` |
+| Extra config arguments | *(empty)* | `-a rx/0` |
 
-| Option | What it does |
+For Monero, enable huge pages on the rig once by running `hugepages -rx`.
+
+## Command line
+
+```
+lifeminer -a quantus -o stratum+tcp://POOL:PORT -u WALLET.worker -p x
+lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
+```
+
+| Option | Description |
 |---|---|
-| `-a quantus` | algorithm |
-| `-o URL` | pool address |
-| `-u WALLET.WORKER` | your wallet and worker name |
-| `-p x` | pool password |
-| `-d 0,1,2` | use only these GPUs |
-| `--selftest` | check the GPU kernels and exit |
-| `--benchmark` | measure hashrate without a pool |
-| `--tune` | test every kernel version now and save the fastest |
-| `--no-tune` | turn off the self-tuner |
-| `--kernel NAME` | force one kernel version |
-| `--api-port N` | local stats API port (default 4068) |
-
----
-
-## Self-tuner
-
-LIFEminer starts mining right away. In the background it gives other kernel versions short trials (about 25 seconds each, still mining real shares) and switches whenever one is faster on that GPU. After trying them all, it re-checks the best ones every 20 minutes. What it learns is saved in `lifeminer-tune.txt`, so it keeps improving across restarts.
-
-Log lines look like:
-```
-autotune: GPU1 mining_v1_AFF 121.4 MH/s beats mining_main 107.1 -> switching (+13.4%)
-```
-
----
+| `-a, --algo` | `quantus` (default) or `rx/0` (also `monero`, `xmr`, `randomx`) |
+| `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
+| `-d 0,2,3` | Quantus: GPUs to use |
+| `-t N` | Monero: CPU threads (default: one per 2 MB of L3 cache) |
+| `--rx-light` | Monero: 256 MB light mode for small-RAM boards (much slower) |
+| `--no-huge-pages`, `--no-affinity` | Monero: turn off large pages or thread pinning |
+| `--benchmark [N]` | Hash a dummy job for N seconds, no pool needed |
+| `--api-port N` | JSON stats at `http://127.0.0.1:N` (default 4068) |
+| `-V`, `-h` | Version / all options |
 
 ## Dev fee
+LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Monero.
+This happens in one short window every 100 minutes, on the pool you configured, and the log shows each window.
+The fee is what pays for development; thank you for mining with LIFEminer.
 
-**1.5%**: LIFEminer mines 90 seconds of every 100 minutes for the developer, on a separate pool connection. Each fee window is shown in the log as `devfee`.
-
----
-
-## Verify your download
-
-Each release lists the SHA-256 checksum of its file. Check it with:
-```bash
-sha256sum lifeminer-X.Y.Z.tar.gz
-```
-
----
-
-## License
-
-LIFEminer is closed-source software. All rights reserved. You may download and use it to mine; you may not modify, reverse engineer or redistribute it.
-
-The Quantus kernel includes code adapted from [Quantus-Network/quantus-miner](https://github.com/Quantus-Network/quantus-miner) under the Apache License 2.0; see `LICENSE-APACHE` and `NOTICE` inside the download.
+## Notes
+* Use a pool's plain TCP port; TLS is not supported yet.
+* LIFEminer is closed source and distributed as binaries only.
+* It contains RandomX (BSD-3-Clause, © tevador) and code ported from CPPminer (MIT, © foolzhz); see `NOTICE` in every package.
