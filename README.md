@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="../../releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/goof313/LIFEminer?label=download&style=for-the-badge"></a>
+<a href="../../releases"><img alt="latest release" src="https://img.shields.io/github/v/release/goof313/LIFEminer?include_prereleases&label=download&style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -32,7 +32,7 @@ LIFEminer checks itself against the official RandomX test vector on every start,
 
 ## Download
 
-Get the files from **[Releases](../../releases/latest)**:
+Get the files from **[Releases](../../releases)**:
 
 | File | For |
 |---|---|
