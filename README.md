@@ -14,11 +14,18 @@
 | Coin | Algorithm | Hardware | Dev fee | `-a` value |
 |---|---|---|---|---|
 | **Quantus (QTC)** | QPoW (Poseidon2) | NVIDIA GPU | 1.5 % | `quantus` |
+| **Pearl (PRL)** | pearlhash (NoisyGEMM) | NVIDIA GPU | 0.9 % | `pearl` |
 | **Monero (XMR)** | RandomX | CPU (x86-64) | 0.9 % | `rx/0` |
 
 **Quantus GPUs:** CMP 30HX / 40HX / 50HX, RTX 20 / 30 / 40 / 50 series, RTX A-series.
 The NVIDIA driver is enough (no CUDA toolkit needed).
 Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tune.txt`.
+
+**Pearl:**
+- **GPUs:** works on every NVIDIA card from the CMP 30HX/40HX and RTX 20 series up; no tensor cores are needed.
+- **Startup check:** each GPU's kernels are checked against the official Pearl code before mining.
+- **Every share is verified before it's sent:** it's rebuilt and checked with the official Pearl verifier, so bad shares never reach the pool.
+- **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. *Pearl runs on Linux and HiveOS for now; Windows support comes in a later release.*
 
 **Monero:** RandomX fast mode with JIT, huge/large pages, hardware AES, and thread pinning.
 LIFEminer checks itself against the official RandomX test vector on every start, and verifies its dataset after every seed change.
@@ -60,12 +67,19 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/releases/download/v<ver>/lifeminer-<ver>.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/releases/download/v0.7.0/lifeminer-0.7.0.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
 | Pass | `x` | `%WORKER_NAME%` |
 | Extra config arguments | *(empty)* | `-a rx/0` |
+
+**Pearl** uses the same Installation URL, with these settings:
+- Hash algorithm: `pearlhash`
+- Wallet and worker template: `%WAL%.%WORKER_NAME%`
+- Pool URL: `us1.alphapool.tech:5571` (AlphaPool; `us2`/`eu1`/`ru1`/`sg1` are its other regions)
+- Pass: `x`
+- Extra config arguments: `-a pearl`
 
 For Monero, enable huge pages on the rig once by running `hugepages -rx`.
 
@@ -73,12 +87,14 @@ For Monero, enable huge pages on the rig once by running `hugepages -rx`.
 
 ```
 lifeminer -a quantus -o stratum+tcp://POOL:PORT -u WALLET.worker -p x
+lifeminer -a pearl   -o us1.alphapool.tech:5571  -u PRL_WALLET.worker -p x
 lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
 ```
 
 | Option | Description |
 |---|---|
-| `-a, --algo` | `quantus` (default) or `rx/0` (also `monero`, `xmr`, `randomx`) |
+| `-a, --algo` | `quantus` (default), `pearl` (also `pearlhash`, `prl`), or `rx/0` (also `monero`, `xmr`, `randomx`) |
+| `--proto-debug` | Print the pool traffic (send this when a pool has trouble) |
 | `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
 | `-d 0,2,3` | Quantus: GPUs to use |
 | `-t N` | Monero: CPU threads (default: one per 2 MB of L3 cache) |
@@ -89,11 +105,11 @@ lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
 | `-V`, `-h` | Version / all options |
 
 ## Dev fee
-LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Monero.
+LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Pearl and Monero.
 This happens in one short window every 100 minutes, on the pool you configured, and the log shows each window.
 The fee is what pays for development; thank you for mining with LIFEminer.
 
 ## Notes
 * Use a pool's plain TCP port; TLS is not supported yet.
 * LIFEminer is closed source and distributed as binaries only.
-* It contains RandomX (BSD-3-Clause, © tevador) and code ported from CPPminer (MIT, © foolzhz); see `NOTICE` in every package.
+* It contains RandomX (BSD-3-Clause, © tevador), code ported from CPPminer (MIT, © foolzhz), and Pearl Research Labs' zk-pow / pearl-blake3 (ISC) with plonky2 (MIT/Apache-2.0). See `NOTICE` in every package.

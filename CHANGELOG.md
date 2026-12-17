@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+- **Pearl (PRL, pearlhash)** on NVIDIA GPUs (`-a pearl`), dev fee 0.9 %
+  - official Pearl code for commitments, noise and proofs; every share verified before submit
+  - startup GPU selftest against the official code; works without tensor cores (CMP 30HX/40HX)
+  - standard Pearl stratum (AlphaPool, Kryptex, Suprnova); V3 salted noise seeds
+- Pearl is Linux and HiveOS only in this release; the Windows build keeps Quantus and Monero
+- New option `--proto-debug` (prints pool traffic)
+
 ## 0.6.1
 - Monero (RandomX, `-a rx/0`) CPU mining, dev fee 0.9 %
 - Windows: setup program and portable zip
