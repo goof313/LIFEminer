@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="../../releases"><img alt="latest release" src="https://img.shields.io/github/v/release/goof313/LIFEminer?include_prereleases&label=download&style=for-the-badge"></a>
+<a href="releases/v0.7.0"><img alt="download v0.7.0" src="https://img.shields.io/badge/download-v0.7.0-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -32,20 +32,22 @@ LIFEminer checks itself against the official RandomX test vector on every start,
 
 ## Download
 
-Get the files from **[Releases](../../releases)**:
+Latest: **v0.7.0** ([release notes](releases/v0.7.0/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| `LIFEminer-Setup-<ver>.exe` | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| `lifeminer-<ver>-windows-x64.zip` | Windows portable |
-| `lifeminer-<ver>-linux-x64.tar.gz` | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| `lifeminer-<ver>.tar.gz` | HiveOS custom miner |
-| `SHA256SUMS.txt` | Checksums |
+| [`LIFEminer-Setup-0.7.0.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/LIFEminer-Setup-0.7.0.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.7.0-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.7.0-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.7.0.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.7.0/SHA256SUMS.txt) | Checksums |
+
+Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-<ver>.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.7.0.exe`, or unzip the portable zip.
 2. Edit `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -54,7 +56,7 @@ Get the files from **[Releases](../../releases)**:
 
 ### Linux
 ```bash
-tar xzf lifeminer-<ver>-linux-x64.tar.gz && cd lifeminer-<ver>-linux
+tar xzf lifeminer-0.7.0-linux-x64.tar.gz && cd lifeminer-0.7.0-linux
 nano start-monero.sh          # put in your wallet
 ./start-monero.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -67,7 +69,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/releases/download/v0.7.0/lifeminer-0.7.0.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.0/lifeminer-0.7.0.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
