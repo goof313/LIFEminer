@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+- **Zecnero (ZMR, `rx/zecnero2`)** CPU mining, dev fee 0.9 %
+  - RandomX program version 2 under Zecnero's Argon2 salt, result wrapped in BLAKE2b-256, per the Zecnero protocol paper
+  - 140-byte header blob with the nonce at byte 108; pool algorithm `rx/zecnero2`, HiveOS `randomzecnero`
+  - the official RandomX test vector still runs at every start, before the coin's salt is applied
+- Windows build now covers Quantus, Monero and Zecnero (Pearl stays Linux/HiveOS)
+- HiveOS stats report the algorithm the miner is actually running
+
 ## 0.7.4
 - Pearl: several kernels per GPU, selftested and timed at start; the fastest is kept
   - CMP 30HX/40HX: integer-multiply kernel (dp4a is throttled on CMP): 0.32 -> 2.2 TH/s (30HX), 0.51 -> 3.3 TH/s (40HX)

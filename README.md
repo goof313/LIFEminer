@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="releases/v0.7.4"><img alt="download v0.7.4" src="https://img.shields.io/badge/download-v0.7.4-2ea043?style=for-the-badge"></a>
+<a href="releases/v0.8.0"><img alt="download v0.8.0" src="https://img.shields.io/badge/download-v0.8.0-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -16,6 +16,7 @@
 | **Quantus (QTC)** | QPoW (Poseidon2) | NVIDIA GPU | 1.5 % | `quantus` |
 | **Pearl (PRL)** | pearlhash (NoisyGEMM) | NVIDIA GPU | 0.9 % | `pearl` |
 | **Monero (XMR)** | RandomX | CPU (x86-64) | 0.9 % | `rx/0` |
+| **Zecnero (ZMR)** | RandomX (`rx/zecnero2`) | CPU (x86-64) | 0.9 % | `zecnero` |
 
 **Quantus GPUs:** CMP 30HX / 40HX / 50HX, RTX 20 / 30 / 40 / 50 series, RTX A-series.
 The NVIDIA driver is enough (no CUDA toolkit needed).
@@ -31,24 +32,30 @@ Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tun
 **Monero:** RandomX fast mode with JIT, huge/large pages, hardware AES, and thread pinning.
 LIFEminer checks itself against the official RandomX test vector on every start, and verifies its dataset after every seed change.
 
+**Zecnero:** the same RandomX engine, running Zecnero's `rx/zecnero2` - RandomX program version 2 under
+Zecnero's own Argon2 salt, with the result wrapped in BLAKE2b-256, exactly as the
+[Zecnero protocol paper](https://zecnero.org/zecnero-protocol.pdf) specifies.
+Needs about 2.5 GB of free memory, like Monero. Each hash is heavier than Monero's, so the hashrate per thread is lower.
+*Use the pool's plain port 3333: LIFEminer has no TLS yet, so port 3334 will not connect.*
+
 ## Download
 
-Latest: **v0.7.4** ([release notes](releases/v0.7.4/RELEASE_NOTES.md)). Click a file to download it:
+Latest: **v0.8.0** ([release notes](releases/v0.8.0/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| [`LIFEminer-Setup-0.7.4.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/LIFEminer-Setup-0.7.4.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| [`lifeminer-0.7.4-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4-windows-x64.zip) | Windows portable |
-| [`lifeminer-0.7.4-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| [`lifeminer-0.7.4.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4.tar.gz) | HiveOS custom miner |
-| [`SHA256SUMS.txt`](releases/v0.7.4/SHA256SUMS.txt) | Checksums |
+| [`LIFEminer-Setup-0.8.0.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.8.0/LIFEminer-Setup-0.8.0.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.8.0-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.8.0/lifeminer-0.8.0-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.8.0-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.8.0/lifeminer-0.8.0-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.8.0.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.8.0/lifeminer-0.8.0.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.8.0/SHA256SUMS.txt) | Checksums |
 
 Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-0.7.4.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.8.0.exe`, or unzip the portable zip.
 2. Edit `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -57,7 +64,7 @@ Older versions are on the [Releases](../../releases) page.
 
 ### Linux
 ```bash
-tar xzf lifeminer-0.7.4-linux-x64.tar.gz && cd lifeminer-0.7.4-linux
+tar xzf lifeminer-0.8.0-linux-x64.tar.gz && cd lifeminer-0.8.0-linux
 nano start-monero.sh          # put in your wallet
 ./start-monero.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -70,12 +77,19 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.7.4/lifeminer-0.7.4.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.8.0/lifeminer-0.8.0.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
 | Pass | `x` | `%WORKER_NAME%` |
 | Extra config arguments | *(empty)* | `-a rx/0` |
+
+**Zecnero** uses the same Installation URL, with these settings:
+- Hash algorithm: `randomzecnero`
+- Wallet and worker template: `%WAL%.%WORKER_NAME%` (your address must be the unified `nu1...` form)
+- Pool URL: `stratum.zecnero.org:3333` (plain port; the TLS port 3334 is not supported yet)
+- Pass: `x`
+- Extra config arguments: `-a zecnero`
 
 **Pearl** uses the same Installation URL, with these settings:
 - Hash algorithm: `pearlhash`
@@ -84,7 +98,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 - Pass: `x`
 - Extra config arguments: `-a pearl`
 
-For Monero, enable huge pages on the rig once by running `hugepages -rx`.
+For Monero and Zecnero, enable huge pages on the rig once by running `hugepages -rx`.
 
 ## Command line
 
@@ -92,11 +106,12 @@ For Monero, enable huge pages on the rig once by running `hugepages -rx`.
 lifeminer -a quantus -o stratum+tcp://POOL:PORT -u WALLET.worker -p x
 lifeminer -a pearl   -o us1.alphapool.tech:5571  -u PRL_WALLET.worker -p x
 lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
+lifeminer -a zecnero -o stratum.zecnero.org:3333 -u nu1WALLET.worker -p x
 ```
 
 | Option | Description |
 |---|---|
-| `-a, --algo` | `quantus` (default), `pearl` (also `pearlhash`, `prl`), or `rx/0` (also `monero`, `xmr`, `randomx`) |
+| `-a, --algo` | `quantus` (default), `pearl` (also `pearlhash`, `prl`), `rx/0` (also `monero`, `xmr`, `randomx`), or `zecnero` (also `zmr`, `rx/zecnero2`, `randomzecnero`) |
 | `--proto-debug` | Print the pool traffic (send this when a pool has trouble) |
 | `--pearl-kernel NAME` | Pearl: force a kernel (e.g. `imad`, `mma3`); default is the fastest per GPU |
 | `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
@@ -109,11 +124,11 @@ lifeminer -a rx/0    -o pool.supportxmr.com:3333 -u WALLET -p worker
 | `-V`, `-h` | Version / all options |
 
 ## Dev fee
-LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Pearl and Monero.
+LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Pearl, Monero and Zecnero.
 This happens in one short window every 100 minutes, on the pool you configured, and the log shows each window.
 The fee is what pays for development; thank you for mining with LIFEminer.
 
 ## Notes
 * Use a pool's plain TCP port; TLS is not supported yet.
 * LIFEminer is closed source and distributed as binaries only.
-* It contains RandomX (BSD-3-Clause, © tevador), code ported from CPPminer (MIT, © foolzhz), and Pearl Research Labs' zk-pow / pearl-blake3 (ISC) with plonky2 (MIT/Apache-2.0). See `NOTICE` in every package.
+* It contains RandomX (BSD-3-Clause, © tevador; with a small LIFEminer change that makes the Argon2 salt settable at run time, so one build mines both Monero and Zecnero), code ported from CPPminer (MIT, © foolzhz), and Pearl Research Labs' zk-pow / pearl-blake3 (ISC) with plonky2 (MIT/Apache-2.0). See `NOTICE` in every package.
