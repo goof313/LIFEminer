@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.5
+- NEB: every CUDA call in the mining path now names its error, and each scan and combine launch is synchronised and
+  checked on the spot - 0.9.4 only covered launch errors, while a kernel that faults mid-run surfaces at
+  `cuCtxSynchronize`, which still logged nothing useful.
+- NEB: a GPU that keeps faulting halves its own attempts per iteration (to a floor of 512) at each context rebuild.
+- NEB: pool weights are validated as 4-bit values; a blob of the right length holding anything else is refused.
+
 ## 0.9.4
 - NEB: a kernel failure now logs the CUDA error, the stage, the slot, the nonce and the launch shape.
 - NEB: a faulting GPU is retried and, after three failures in a row, its context is destroyed and rebuilt (modules,
