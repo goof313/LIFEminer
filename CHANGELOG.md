@@ -4,6 +4,8 @@
 - NEB: the table kernel now launches 65,536 attempts at a time instead of 64, and allocates no scratch buffer. It had
   inherited the small launch the scan kernel needs for its per-attempt scratch, which cost 128 launch-and-sync round
   trips per iteration per GPU - high host CPU load with the GPUs idling between launches. Saves 14 MB of VRAM per GPU.
+- Measured on the six-GPU rig after this change: **3.38 MH/s** at 713 W (A400 220 kH/s, CMP 30HX 570-579 each, CMP
+  40HX 865), CPU load average 0.26 - against 20.15 kH/s and a load average of 6 on the scan kernel.
 
 ## 0.10.3
 - Packaged documentation brought up to date: the README in every package and the HiveOS README now cover NEB, both

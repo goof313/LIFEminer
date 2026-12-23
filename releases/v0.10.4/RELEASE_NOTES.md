@@ -21,14 +21,16 @@ LIFEminer runs the faster of NEB's two kernels. Instead of putting all sixteen s
 network on the GPU, the host evaluates **each sample once per model** and an attempt adds its sixteen rows, clips and
 hashes - about a hundred times less GPU work, for tickets identical bit for bit.
 
-**Measured on a six-GPU rig** (RTX A400 + four CMP 30HX + CMP 40HX), switching kernels alone:
+**Measured on a six-GPU rig** (RTX A400 + four CMP 30HX + CMP 40HX), reported by HiveOS:
 
 | | scan kernel | table kernel |
 |---|---|---|
-| RTX A400 | 1.38 kH/s | **88 kH/s** |
-| CMP 30HX (each) | 3.25 kH/s | **122-146 kH/s** |
-| CMP 40HX | 5.76 kH/s | **122 kH/s** |
-| rig total | 20.15 kH/s | **745 kH/s** |
+| RTX A400 | 1.38 kH/s | **220 kH/s** |
+| CMP 30HX (each) | 3.25 kH/s | **570-579 kH/s** |
+| CMP 40HX | 5.76 kH/s | **865 kH/s** |
+| rig total | 20.15 kH/s | **3.38 MH/s** |
+
+3.38 MH/s at 713 W is about 4.7 kH per watt, with the rig's CPU load average at 0.26 - the host is not in the way.
 
 A table costs about 1.5 seconds of CPU per model change and is built once for the whole rig.
 `--neb-kernel scan` selects the other kernel.
