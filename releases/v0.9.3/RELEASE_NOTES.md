@@ -1,4 +1,4 @@
-## LIFEminer v0.9.2: NEB added
+## LIFEminer v0.9.3: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -19,7 +19,18 @@
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
 
-### Fixed since 0.9.1
+### Fixed since 0.9.2 - LuckyPool now works
+LuckyPool (`*.lproute.com:3370`) speaks the repository's `neb-pool/1` with its own shape, and LIFEminer now matches it:
+* the job names its models in `weights_hashes` and `slots`, and its block target in `target`, instead of a `model` field;
+* the pool **pushes** the weights with `mining.set_model` and does not support `mining.get_model`, so LIFEminer takes the
+  pushed weights, stops asking once a pool says the request is not supported, and reads the parts of the push by shape
+  so their order does not matter;
+* the weights may be hex or base64, packed two per byte or one signed byte per weight - all four forms are accepted;
+* the extranonce comes from the `mining.subscribe` reply rather than the job;
+* if the pool refuses a submit with numeric `time` and `nonce`, that share is resent at once with both as hex strings
+  and every later submit uses that form.
+
+### Fixed in 0.9.1
 * **Pools that send no model with the job.** Some pools (LuckyPool among them) speak the repository's `neb-pool/1`
   and send jobs that carry no model field at all; LIFEminer treated those as bad jobs and mined nothing. It now holds
   the job and asks the pool for each slot's weights (`mining.get_model`, retried with a numeric slot if the pool wants
@@ -31,13 +42,13 @@
 NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
 0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
 4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
-exactly. **Use 0.9.2; 0.9.0 is superseded.**
+exactly. **Use 0.9.3; 0.9.0 is superseded.**
 
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.3/lifeminer-0.9.3.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |

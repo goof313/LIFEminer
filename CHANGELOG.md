@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.3
+- **NEB on LuckyPool** (`*.lproute.com:3370`): its `neb-pool/1` jobs carry `weights_hashes`, `slots` and `target`
+  rather than a `model` field, it pushes the weights with `mining.set_model` and does not support `mining.get_model`.
+  All of that is handled now, including weights sent as hex or base64 and packed or one signed byte per weight,
+  the extranonce taken from the `mining.subscribe` reply, and an automatic switch to hex `time`/`nonce` in submits
+  when a pool refuses the numeric form.
+- The mock pool (`tools/mockpool_neb.py --dialect luckypool`) reproduces that dialect, so both it and the v2 dialect
+  are tested end to end with every share verified against the official reference code.
+
 ## 0.9.2
 - NEB: work with pools that send no model in the job (LuckyPool and other `neb-pool/1` pools). Such a job is now held
   while the weights are fetched per slot with `mining.get_model` (retried with a numeric slot argument if the pool
