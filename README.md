@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="lifeminer-logo.png" alt="LIFEminer: Quantus GPU, Monero CPU, for Windows, Linux and HiveOS" width="860">
+  <img src="lifeminer-logo.png" alt="LIFEminer: Quantus, Pearl and NEB on NVIDIA GPUs, Monero and Zecnero on CPU, for Windows, Linux and HiveOS" width="860">
 </p>
 
 <p align="center">
-<a href="releases/v0.10.2"><img alt="download v0.10.2" src="https://img.shields.io/badge/download-v0.10.2-2ea043?style=for-the-badge"></a>
+<a href="releases/v0.10.3"><img alt="download v0.10.3" src="https://img.shields.io/badge/download-v0.10.3-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -39,8 +39,17 @@ the BLAKE3 of the resulting gradient digests. No floating point anywhere, so eve
   each share it reports is re-checked with that same reference code before it goes to the pool.
 - **Dataset:** NEB needs the 16 MB `neb-datasets.bin`. The start scripts and the HiveOS runner fetch it once by
   themselves and check its BLAKE3; you can also point at a copy with `--neb-datasets /path/to/neb-datasets.bin`.
-- **Pools:** 2miners, pool.army, k1pool, pearlhash.io, HeroMiners, Suprnova, AriaBrain - the `neb-pool/2` stratum
-  that the public pools speak, with the two-slot combined ticket. Use a plain TCP port; TLS is not supported yet.
+- **Two kernels, the fast one by default.** NEB ships a kernel that runs all sixteen samples of an attempt through
+  the network on the GPU, and one that works from a table of per-sample gradients: the host evaluates each sample
+  once per model and an attempt adds its sixteen rows. The table kernel is about a hundred times less GPU work per
+  attempt for bit-identical tickets, and is what LIFEminer uses (`--neb-kernel scan` for the other one). Measured on
+  a six-GPU rig, switching kernels took it from **20 kH/s to 745 kH/s**: RTX A400 88 kH/s, CMP 30HX 122-146 kH/s
+  each, CMP 40HX 122 kH/s. Building a table costs about 1.5 seconds of CPU per model change, once for the whole rig.
+- **Pools:** 2miners, pool.army, k1pool, pearlhash.io, LuckyPool, HeroMiners, Suprnova, AriaBrain. Both stratum
+  dialects are handled - `neb-pool/2` with its nineteen-field jobs and `mining.get_model`, and the `neb-pool/1` form
+  where the pool pushes the weights and names them in `weights_hashes` - including model deltas, weights sent as hex
+  or base64, packed or one byte per weight, and submits with hex `time`/`nonce` when a pool insists. Use a plain TCP
+  port; TLS is not supported yet.
 
 **Monero:** RandomX fast mode with JIT, huge/large pages, hardware AES, and thread pinning.
 LIFEminer checks itself against the official RandomX test vector on every start, and verifies its dataset after every seed change.
@@ -53,22 +62,22 @@ Needs about 2.5 GB of free memory, like Monero. Each hash is heavier than Monero
 
 ## Download
 
-Latest: **v0.10.2** ([release notes](releases/v0.10.2/RELEASE_NOTES.md)). Click a file to download it:
+Latest: **v0.10.3** ([release notes](releases/v0.10.3/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| [`LIFEminer-Setup-0.10.2.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.2/LIFEminer-Setup-0.10.2.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| [`lifeminer-0.10.2-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.2/lifeminer-0.10.2-windows-x64.zip) | Windows portable |
-| [`lifeminer-0.10.2-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.2/lifeminer-0.10.2-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| [`lifeminer-0.10.2.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.2/lifeminer-0.10.2.tar.gz) | HiveOS custom miner |
-| [`SHA256SUMS.txt`](releases/v0.10.2/SHA256SUMS.txt) | Checksums |
+| [`LIFEminer-Setup-0.10.3.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/LIFEminer-Setup-0.10.3.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.10.3-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/lifeminer-0.10.3-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.10.3-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/lifeminer-0.10.3-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.10.3.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/lifeminer-0.10.3.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.10.3/SHA256SUMS.txt) | Checksums |
 
 Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-0.10.2.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.10.3.exe`, or unzip the portable zip.
 2. Edit `start-neb.bat`, `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -77,7 +86,7 @@ Older versions are on the [Releases](../../releases) page.
 
 ### Linux
 ```bash
-tar xzf lifeminer-0.10.2-linux-x64.tar.gz && cd lifeminer-0.10.2-linux
+tar xzf lifeminer-0.10.3-linux-x64.tar.gz && cd lifeminer-0.10.3-linux
 nano start-neb.sh             # or start-monero.sh / start-pearl.sh: put in your wallet
 ./start-neb.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -90,7 +99,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.2/lifeminer-0.10.2.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/lifeminer-0.10.3.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
@@ -140,7 +149,11 @@ lifeminer -a zecnero -o stratum.zecnero.org:3333 -u nu1WALLET.worker -p x
 | `--proto-debug` | Print the pool traffic (send this when a pool has trouble) |
 | `--pearl-kernel NAME` | Pearl: force a kernel (e.g. `imad`, `mma3`); default is the fastest per GPU |
 | `--neb-datasets PATH` | NEB: where `neb-datasets.bin` is (default: next to the miner) |
+| `--neb-kernel K` | NEB: `table` (default, far less GPU work per attempt) or `scan` |
 | `--neb-batch N` | NEB: attempts per GPU iteration (default 4096) |
+| `--neb-launch N` | NEB: attempts per kernel launch (default 64) |
+| `--neb-stress N` | NEB: hammer the GPUs for N seconds with no pool, to reproduce a fault |
+| `--neb-rowtest` | NEB: build the sample tables, print their hashes and exit |
 | `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
 | `-d 0,2,3` | Quantus, Pearl, NEB: GPUs to use |
 | `-t N` | Monero: CPU threads (default: one per 2 MB of L3 cache) |

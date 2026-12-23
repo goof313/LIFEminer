@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.3
+- Packaged documentation brought up to date: the README in every package and the HiveOS README now cover NEB, both
+  of its kernels, the measured rates and the new options. No code change from 0.10.2.
+
 ## 0.10.2
 - NEB: build each sample table once and share it. Every GPU was building the same table at the same time - six copies
   of a 14 s job competing for the cores; now one is built at a time, about 1.5 s per model.
