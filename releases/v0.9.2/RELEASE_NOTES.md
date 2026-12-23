@@ -1,4 +1,4 @@
-## LIFEminer v0.9.1: NEB added
+## LIFEminer v0.9.2: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -19,17 +19,25 @@
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
 
-### Fixed since 0.9.0
+### Fixed since 0.9.1
+* **Pools that send no model with the job.** Some pools (LuckyPool among them) speak the repository's `neb-pool/1`
+  and send jobs that carry no model field at all; LIFEminer treated those as bad jobs and mined nothing. It now holds
+  the job and asks the pool for each slot's weights (`mining.get_model`, retried with a numeric slot if the pool wants
+  one), accepts a pushed `mining.set_model`, and starts as soon as every slot's weights are in and hash-checked.
+* If a job still arrives without a model, the log now names the fields that job did contain, which makes an unknown
+  pool dialect easy to report.
+
+### Fixed in 0.9.1
 NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
 0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
 4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
-exactly. **Use 0.9.1; 0.9.0 is superseded.**
+exactly. **Use 0.9.2; 0.9.0 is superseded.**
 
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |

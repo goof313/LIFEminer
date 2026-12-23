@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.2
+- NEB: work with pools that send no model in the job (LuckyPool and other `neb-pool/1` pools). Such a job is now held
+  while the weights are fetched per slot with `mining.get_model` (retried with a numeric slot argument if the pool
+  rejects the string form) or taken from a pushed `mining.set_model`; before, the job was discarded and the rig idled.
+- NEB: when a job has no model field, the log lists the fields it did have, to make an unknown dialect reportable.
+
 ## 0.9.1
 - NEB: fixed the share comparison. The consensus rule is inclusive - an attempt is a share when its combined ticket
   is **at most** the target (`spec/combined-ticket.md`) - but LIFEminer compared strictly, in the startup selftest

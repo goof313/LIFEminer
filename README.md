@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="releases/v0.9.1"><img alt="download v0.9.1" src="https://img.shields.io/badge/download-v0.9.1-2ea043?style=for-the-badge"></a>
+<a href="releases/v0.9.2"><img alt="download v0.9.2" src="https://img.shields.io/badge/download-v0.9.2-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 </p>
 
@@ -53,22 +53,22 @@ Needs about 2.5 GB of free memory, like Monero. Each hash is heavier than Monero
 
 ## Download
 
-Latest: **v0.9.1** ([release notes](releases/v0.9.1/RELEASE_NOTES.md)). Click a file to download it:
+Latest: **v0.9.2** ([release notes](releases/v0.9.2/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| [`LIFEminer-Setup-0.9.1.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/LIFEminer-Setup-0.9.1.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| [`lifeminer-0.9.1-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1-windows-x64.zip) | Windows portable |
-| [`lifeminer-0.9.1-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| [`lifeminer-0.9.1.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1.tar.gz) | HiveOS custom miner |
-| [`SHA256SUMS.txt`](releases/v0.9.1/SHA256SUMS.txt) | Checksums |
+| [`LIFEminer-Setup-0.9.2.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/LIFEminer-Setup-0.9.2.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.9.2-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.9.2-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.9.2.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.9.2/SHA256SUMS.txt) | Checksums |
 
 Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-0.9.1.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.9.2.exe`, or unzip the portable zip.
 2. Edit `start-neb.bat`, `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -77,7 +77,7 @@ Older versions are on the [Releases](../../releases) page.
 
 ### Linux
 ```bash
-tar xzf lifeminer-0.9.1-linux-x64.tar.gz && cd lifeminer-0.9.1-linux
+tar xzf lifeminer-0.9.2-linux-x64.tar.gz && cd lifeminer-0.9.2-linux
 nano start-neb.sh             # or start-monero.sh / start-pearl.sh: put in your wallet
 ./start-neb.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -90,7 +90,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.2/lifeminer-0.9.2.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
