@@ -44,6 +44,15 @@ pool: TLS to POOL [TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384, CN=..., sha256:c95b9ac
 A pinned fingerprint stops matching when the pool renews its certificate — re-read it before assuming
 anything is wrong.
 
+## NEB table-cache fix
+
+0.10.4 could fall into rebuilding its sample tables over and over instead of mining - 30 kH/s on a
+six-GPU rig, a sawtooth hashrate and the CPU busy at a load average of 2.6. The table cache trimmed
+itself by dropping its lexicographically smallest key, which is always a slot-0 entry, so after four or
+five blocks of model changes it kept throwing out the table the miner was about to use. The cache is now
+per-slot and least-recently-used, and never evicts a table it has just built. Table contents are
+unchanged (verified bit for bit against the known row hashes).
+
 ## Also in this release
 
 - All three pool clients inside the miner now share one connection layer, so TLS, timeouts and reconnects

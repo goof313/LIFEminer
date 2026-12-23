@@ -1,6 +1,13 @@
 # Changelog
 
 ## 0.11.0
+- **NEB: fixed the sample-table cache evicting the table the miner was using.** The cache was a map keyed
+  `slot:modelhash` and trimmed by erasing its first entry, which is the lexicographically smallest key -
+  always a slot-0 one. Once more than eight models had gone by (four or five blocks), every insert threw
+  out a slot-0 table, often the live one, while slot-1 entries were never trimmed at all. The GPUs then
+  spent their time rebuilding tables instead of mining: 30 kH/s on the six-GPU rig, a sawtooth hashrate
+  and a CPU load average of 2.6. The cache is now per-slot, least-recently-used, and never evicts the
+  entry it has just built; it holds this block's model, the previous one, and the dev-fee job's.
 - **TLS for every algorithm.** Quantus, Pearl, NEB, Monero and Zecnero can all connect over TLS, with
   `stratum+ssl://` / `stratum+tls://` urls or the new `--tls` flag. The dev-fee connection uses the same
   setting. All three pool clients in the miner now share one connection layer, so TLS behaves identically
