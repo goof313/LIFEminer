@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2
+- NEB: build each sample table once and share it. Every GPU was building the same table at the same time - six copies
+  of a 14 s job competing for the cores; now one is built at a time, about 1.5 s per model.
+- Measured with the table kernel on a six-GPU rig: 20.15 kH/s -> 745 kH/s.
+
 ## 0.10.1
 - NEB: actually enable the table kernel. In 0.10.0 the change to the default silently did not apply, so it still ran
   the scan kernel. The kernel in use is now logged at startup (`NEB: per-sample table kernel`).

@@ -1,7 +1,7 @@
-## LIFEminer v0.10.1: NEB on the per-sample table kernel
+## LIFEminer v0.10.2: NEB on the per-sample table kernel
 
 > **0.10.0 did not actually enable it.** An edit to the default silently matched nothing and that release still ran
-> the old scan kernel - its log says `(scan kernel)`. 0.10.1 is the build that uses the table kernel; it now also
+> the old scan kernel - its log says `(scan kernel)`. 0.10.2 is the build that uses the table kernel; it now also
 > prints `NEB: per-sample table kernel` at startup so the kernel in use cannot be mistaken.
 
 ### The big change: `--neb-kernel table` is the default
