@@ -1,4 +1,4 @@
-## LIFEminer v0.9.5: NEB added
+## LIFEminer v0.9.6: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -19,7 +19,16 @@
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
 
-### Fixed since 0.9.4 - a faulting GPU names its error and backs off
+### Known issue being worked on - `an illegal memory access` on some rigs
+On a six-GPU rig (RTX A400 + CMP 30HX/40HX, driver CUDA 13.0) the scan kernel faults with
+`an illegal memory access was encountered` within seconds to a minute of mining, on every card, while the startup
+selftest - the same kernel over 8 attempts - passes on all of them. The scratch arithmetic has been checked against
+the reference layout and is exact, so the difference under investigation is the launch size.
+`--neb-launch N` sets the attempts per kernel launch (1-512, default 512): **try `--neb-launch 64`** if a card faults.
+A card that keeps faulting now halves its own launch size at every context rebuild, down to 8, so a rig settles on a
+size that works instead of stopping.
+
+### Fixed in 0.9.5 - a faulting GPU names its error and backs off
 * 0.9.4 reported the CUDA error for a failed *launch*, but a kernel that faults while running is reported by
   `cuCtxSynchronize`, which was still logged as a bare failure. Every CUDA call in the mining path now names its
   error, and each scan and combine launch is checked on the spot, so the log says exactly which launch faulted and
@@ -63,13 +72,13 @@ LuckyPool (`*.lproute.com:3370`) speaks the repository's `neb-pool/1` with its o
 NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
 0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
 4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
-exactly. **Use 0.9.5; 0.9.0 is superseded.**
+exactly. **Use 0.9.6; 0.9.0 is superseded.**
 
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.5/lifeminer-0.9.5.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.6/lifeminer-0.9.6.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |

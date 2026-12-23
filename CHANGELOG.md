@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.6
+- NEB: new `--neb-launch N` (attempts per kernel launch, 1-512, default 512). The scratch buffer is sized to it, so
+  it is a safe knob for a rig whose scan kernel faults with `an illegal memory access`; try 64.
+- NEB: a card that keeps faulting halves its own launch size at each context rebuild (down to 8) before touching the
+  per-iteration batch, so it settles on a working size by itself.
+- NEB: the startup line reports the blocks per launch alongside the scratch size.
+
 ## 0.9.5
 - NEB: every CUDA call in the mining path now names its error, and each scan and combine launch is synchronised and
   checked on the spot - 0.9.4 only covered launch errors, while a kernel that faults mid-run surfaces at
