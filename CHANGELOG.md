@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.12
+- NEB: bounded the scan kernel's walk over a layer's input sources. The loop indexed a two-element `src` array with
+  no limit, so a plan in constant memory that is not what the host uploaded makes it read past that array and build
+  a pointer at an arbitrary distance - the `an illegal memory access` seen on a six-GPU rig. Bit-identical for a
+  valid plan (checked on the CPU against the reference over 600 attempts), and a clamp is now reported and logged
+  instead of faulting.
+
 ## 0.9.11
 - NEB: new `--neb-ptx` - have the driver compile the kernels from PTX instead of using the cubins LIFEminer builds
   with `ptxas -O3`. A rig that faults with the cubin but runs with `--neb-ptx` points at our compilation rather than
