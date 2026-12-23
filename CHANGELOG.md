@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.4
+- NEB: a kernel failure now logs the CUDA error, the stage, the slot, the nonce and the launch shape.
+- NEB: a faulting GPU is retried and, after three failures in a row, its context is destroyed and rebuilt (modules,
+  buffers, datasets, selftest) instead of being dropped for the rest of the run.
+- NEB: the speed line marks a stopped GPU as `(stopped)` with a zero rate rather than repeating its last good
+  hashrate, and the miner exits once every GPU has stopped so the rig's watchdog restarts it.
+- `--neb-batch N` is documented as the knob to lower if a card faults under load.
+
 ## 0.9.3
 - **NEB on LuckyPool** (`*.lproute.com:3370`): its `neb-pool/1` jobs carry `weights_hashes`, `slots` and `target`
   rather than a `model` field, it pushes the weights with `mining.set_model` and does not support `mining.get_model`.
