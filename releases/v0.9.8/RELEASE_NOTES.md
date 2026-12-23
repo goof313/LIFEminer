@@ -1,4 +1,4 @@
-## LIFEminer v0.9.7: NEB added
+## LIFEminer v0.9.8: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -18,6 +18,14 @@
   k1pool (`eu.neb.k1pool.com:3370`), pearlhash.io (`neb-eu-1.pearlhash.io:10001`), HeroMiners, Suprnova, AriaBrain.
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
+
+### Fixed since 0.9.7 - pearlhash.io and other strict v2 pools
+* **A pool message can no longer crash the miner.** On `neb-eu-1.pearlhash.io:10001` a job field arrives as a string
+  where LIFEminer read a number, and the uncaught JSON error terminated the process. Every numeric job field now
+  accepts a JSON number, a decimal string or a hex string, and any message LIFEminer cannot read is logged and skipped
+  instead of ending the run.
+* **No more work on a block that is gone.** When a new job needs model weights LIFEminer does not hold yet, mining
+  pauses until they arrive rather than carrying on with the previous block's job, as the protocol asks.
 
 ### New in 0.9.7 - reproducing a GPU fault without a pool
 `--neb-stress N` runs for N seconds exactly what mining runs - both model slots scanned over the batch, then the
@@ -79,13 +87,13 @@ LuckyPool (`*.lproute.com:3370`) speaks the repository's `neb-pool/1` with its o
 NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
 0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
 4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
-exactly. **Use 0.9.7; 0.9.0 is superseded.**
+exactly. **Use 0.9.8; 0.9.0 is superseded.**
 
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.7/lifeminer-0.9.7.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.8/lifeminer-0.9.8.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |

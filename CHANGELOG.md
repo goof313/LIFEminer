@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.8
+- NEB: numeric job fields are accepted as a JSON number, a decimal string or a hex string. pearlhash.io sends one of
+  them as a string, and the uncaught JSON type error terminated the miner outright.
+- NEB: no pool message can end the run any more - one that cannot be read is logged and skipped.
+- NEB: when a new job's model weights are not held yet, mining pauses instead of continuing on the previous block's
+  job, which was wasted work.
+
 ## 0.9.7
 - NEB: new `--neb-stress N` - run the mining launch pattern for N seconds with reference-generated models and no pool,
   to tell a fault in the launches apart from anything a pool sends. Reports attempts survived and the rate per GPU.
