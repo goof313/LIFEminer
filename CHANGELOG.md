@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0
+- **NEB (Neural Engine Byte, `nebhash` v2)** on NVIDIA GPUs (`-a neb`), dev fee 0.9 %
+  - every attempt is one deterministic integer training step of the chain's own network (KEP1: two 1D-convolution
+    branches over 784 Kepler/TESS inputs, 26,000 weights in -8..7, 16 samples per attempt), all integer, no floating point
+  - two-slot combined ticket `BLAKE3(digest_0 || digest_1 || key)`, compared as a 256-bit little-endian number
+  - official NEB CUDA kernels built in for sm_75, 86, 89 and 120, with a PTX fallback for anything newer
+  - every GPU is proved against the official reference code at start, and every share it finds is re-checked with
+    that same code before it is sent
+  - `neb-pool/2` stratum as the public pools speak it: 19-field jobs, `mining.get_model`, model deltas and model
+    reuse, with a fallback to the repository's `neb-pool/1`
+  - loads `neb-datasets.bin` and checks its BLAKE3; the start scripts and the HiveOS runner fetch it once by themselves
+  - new options `--neb-datasets PATH`, `--neb-batch N`
+- Windows now also mines a GPU coin besides Quantus: NEB works on Windows, Linux and HiveOS
+- HiveOS flight sheet: hash algorithm `nebhash`, extra config `-a neb`
+
 ## 0.8.0
 - **Zecnero (ZMR, `rx/zecnero2`)** CPU mining, dev fee 0.9 %
   - RandomX program version 2 under Zecnero's Argon2 salt, result wrapped in BLAKE2b-256, per the Zecnero protocol paper
