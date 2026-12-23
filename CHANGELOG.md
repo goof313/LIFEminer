@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.11
+- NEB: new `--neb-ptx` - have the driver compile the kernels from PTX instead of using the cubins LIFEminer builds
+  with `ptxas -O3`. A rig that faults with the cubin but runs with `--neb-ptx` points at our compilation rather than
+  at the kernel source.
+
 ## 0.9.10
 - NEB: every device buffer now carries 64 KB of slack. They were sized to the exact byte the kernel needs, so any
   overrun at all was an illegal access; the kernel itself ran 6,000 attempts on the real dataset under
