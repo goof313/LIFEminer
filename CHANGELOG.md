@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.11.0
+- **TLS for every algorithm.** Quantus, Pearl, NEB, Monero and Zecnero can all connect over TLS, with
+  `stratum+ssl://` / `stratum+tls://` urls or the new `--tls` flag. The dev-fee connection uses the same
+  setting. All three pool clients in the miner now share one connection layer, so TLS behaves identically
+  on each.
+- Certificate checking is off by default, because pool certificates are normally self-signed; `--tls-verify`
+  requires a chain, `--tls-ca PATH` supplies the CA to trust, and `--tls-fingerprint HEX` pins one exact
+  certificate (the right choice for a self-signed pool). The certificate seen is logged on every connection.
+- `--tls-verify` with no `--tls-ca` falls back to the system CA bundle; if neither a bundle nor a readable
+  `--tls-ca` file is found, the connection is refused rather than quietly continuing unverified.
+- `--probe` works over TLS too.
+- Links Mbed TLS 3.6.8 (Apache-2.0), credited in NOTICE.
+
 ## 0.10.4
 - NEB: the table kernel now launches 65,536 attempts at a time instead of 64, and allocates no scratch buffer. It had
   inherited the small launch the scan kernel needs for its per-attempt scratch, which cost 128 launch-and-sync round

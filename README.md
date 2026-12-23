@@ -166,6 +166,10 @@ lifeminer -a zecnero -o stratum.zecnero.org:3333 -u nu1WALLET.worker -p x
 | `--neb-stress N` | NEB: hammer the GPUs for N seconds with no pool, to reproduce a fault |
 | `--neb-rowtest` | NEB: build the sample tables, print their hashes and exit |
 | `-o` / `-u` / `-p` | pool / wallet(.worker) / password |
+| `--tls` | Use TLS even when the url says `stratum+tcp` |
+| `--tls-verify` | Require a valid certificate chain (off by default) |
+| `--tls-ca PATH` | PEM file of the CA to trust |
+| `--tls-fingerprint HEX` | Accept only this exact certificate (sha256) |
 | `-d 0,2,3` | Quantus, Pearl, NEB: GPUs to use |
 | `-t N` | Monero: CPU threads (default: one per 2 MB of L3 cache) |
 | `--rx-light` | Monero: 256 MB light mode for small-RAM boards (much slower) |
@@ -173,6 +177,48 @@ lifeminer -a zecnero -o stratum.zecnero.org:3333 -u nu1WALLET.worker -p x
 | `--benchmark [N]` | Hash a dummy job for N seconds, no pool needed |
 | `--api-port N` | JSON stats at `http://127.0.0.1:N` (default 4068) |
 | `-V`, `-h` | Version / all options |
+
+## Encrypted pool connections (TLS)
+
+Every algorithm can talk to a pool over TLS. Put `stratum+ssl://` (or `stratum+tls://`) in front of the
+pool address, or keep the address as it is and add `--tls`:
+
+```
+lifeminer -a neb -o stratum+ssl://us-east.lproute.com:3370 -u YOUR_WALLET.rig1 -p x
+lifeminer -a neb -o us-east.lproute.com:3370 --tls -u YOUR_WALLET.rig1 -p x
+```
+
+The dev-fee connection follows the same setting, so it is encrypted too.
+
+**Certificate checking is off by default, on purpose.** Most mining pools serve a self-signed
+certificate, so demanding a signed chain would simply refuse to connect - which is why other miners
+all have a "allow self-signed certificates" switch. LIFEminer's default already allows them: the
+traffic is encrypted, but the pool's identity is not proven.
+
+If you want the identity checked as well, pick one of these:
+
+| Want | Use |
+|---|---|
+| Pin one exact certificate (works with self-signed pools) | `--tls-fingerprint <64 hex chars>` |
+| Require a proper chain from a public CA | `--tls-verify` |
+| Require a chain from your own/the pool's CA | `--tls-verify --tls-ca /path/ca.pem` |
+
+To get a pool's fingerprint:
+
+```
+openssl s_client -connect us-east.lproute.com:3370 </dev/null 2>/dev/null \
+  | openssl x509 -noout -fingerprint -sha256
+```
+
+Drop the colons from what it prints and pass it to `--tls-fingerprint`. LIFEminer logs the
+certificate it saw on every connection, so you can check it matches:
+
+```
+pool: TLS to us-east.lproute.com [TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384, CN=..., sha256:c95b9ac46a7aa6b8...]
+```
+
+A pinned fingerprint changes when the pool renews its certificate, so if a connection suddenly
+stops with a fingerprint mismatch, re-read it before assuming the worst.
 
 ## Dev fee
 LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Pearl, NEB, Monero and Zecnero.
