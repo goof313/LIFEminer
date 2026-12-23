@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1
+- NEB: actually enable the table kernel. In 0.10.0 the change to the default silently did not apply, so it still ran
+  the scan kernel. The kernel in use is now logged at startup (`NEB: per-sample table kernel`).
+
 ## 0.10.0
 - **NEB now uses the per-sample table kernel by default** (`--neb-kernel table`; `scan` for the previous one). The
   host evaluates each sample once per model and uploads one row per sample; an attempt adds its sixteen rows, clips
