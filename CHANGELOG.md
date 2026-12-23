@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+- NEB: fixed the share comparison. The consensus rule is inclusive - an attempt is a share when its combined ticket
+  is **at most** the target (`spec/combined-ticket.md`) - but LIFEminer compared strictly, in the startup selftest
+  and in the check it runs before submitting. The selftest therefore refused every GPU with
+  "combined ticket mismatch (5 reported, 4 expected)" and 0.9.0 could not mine NEB at all. The kernels were correct:
+  all six GPUs on the test rig matched the reference digests exactly.
+- 0.9.0 is superseded; use this build. Quantus, Pearl, Monero and Zecnero are unchanged in both.
+
 ## 0.9.0
 - **NEB (Neural Engine Byte, `nebhash` v2)** on NVIDIA GPUs (`-a neb`), dev fee 0.9 %
   - every attempt is one deterministic integer training step of the chain's own network (KEP1: two 1D-convolution

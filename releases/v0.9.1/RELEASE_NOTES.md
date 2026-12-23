@@ -1,4 +1,4 @@
-## LIFEminer v0.9.0: NEB added
+## LIFEminer v0.9.1: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -19,11 +19,17 @@
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
 
+### Fixed since 0.9.0
+NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
+0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
+4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
+exactly. **Use 0.9.1; 0.9.0 is superseded.**
+
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.0/lifeminer-0.9.0.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.1/lifeminer-0.9.1.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |
