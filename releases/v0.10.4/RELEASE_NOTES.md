@@ -1,4 +1,4 @@
-## LIFEminer v0.10.3
+## LIFEminer v0.10.4
 
 Five coins from one binary, on Windows, Linux and HiveOS.
 
@@ -33,6 +33,13 @@ hashes - about a hundred times less GPU work, for tickets identical bit for bit.
 A table costs about 1.5 seconds of CPU per model change and is built once for the whole rig.
 `--neb-kernel scan` selects the other kernel.
 
+### 0.10.4: launch size matched to the kernel
+The table kernel needs no scratch buffer and its natural launch is 65,536 attempts, but it had inherited the
+64-attempt launch the scan kernel needs for its 216 KB-per-attempt scratch. That meant 128 launch-and-synchronise
+round trips per iteration per GPU - a load average of 6 on a rig board whose job is to feed GPUs, with the cards
+idling between launches. The table kernel now launches 65,536 at a time and allocates no scratch at all (saving
+14 MB of VRAM per GPU as well). `--neb-launch N` and `--neb-batch N` still override, per kernel.
+
 ### How NEB is kept honest
 - Every GPU is proved against the official NEB reference code before it is allowed to mine - digests and the
   combined-ticket comparison - and a card that disagrees is refused rather than used.
@@ -49,7 +56,7 @@ A table costs about 1.5 seconds of CPU per model change and is built once for th
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.3/lifeminer-0.10.3.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.10.4/lifeminer-0.10.4.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | `neb.2miners.com:9494` |
