@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.9
+- NEB: the default is now 64 attempts per kernel launch instead of 512. The scan kernel faults with an illegal memory
+  access at 512 on a six-GPU rig (A400 + CMP 30HX/40HX, driver CUDA 13.0) while being exact at 8; 64 still fills every
+  supported card. `--neb-launch N` changes it.
+- NEB: such a fault latches on the device - `cuCtxCreate` returns it too - so a card that faults is stopped at once
+  rather than retried, and the miner exits when all are stopped so the watchdog restarts it.
+
 ## 0.9.8
 - NEB: numeric job fields are accepted as a JSON number, a decimal string or a hex string. pearlhash.io sends one of
   them as a string, and the uncaught JSON type error terminated the miner outright.

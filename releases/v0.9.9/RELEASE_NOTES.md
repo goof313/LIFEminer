@@ -1,4 +1,4 @@
-## LIFEminer v0.9.8: NEB added
+## LIFEminer v0.9.9: NEB added
 
 ### New: NEB (Neural Engine Byte) on NVIDIA GPUs
 * Mine NEB with `-a neb` (also `nebhash`, `nebius`). Dev fee **0.9 %**.
@@ -19,7 +19,17 @@
   Use a plain TCP port - TLS is not supported yet.
 * New options: `--neb-datasets PATH`, `--neb-batch N` (attempts per GPU iteration, default 4096).
 
-### Fixed since 0.9.7 - pearlhash.io and other strict v2 pools
+### Changed in 0.9.9 - 64 attempts per launch by default
+The scan kernel faults with `an illegal memory access` on a six-GPU rig when 512 attempts are launched at once, while
+the same kernel is exact at 8. Until the cause is found the default is **64 attempts per launch**, which still fills
+every supported card (26 KB of shared memory per block allows two blocks per SM, so 64 blocks saturate up to 32 SMs).
+`--neb-launch N` raises or lowers it.
+
+A fault of this kind latches on the device - even `cuCtxCreate` returns it afterwards - so rebuilding the context
+cannot clear it. A card that faults is now stopped at once instead of being retried twelve times, and when every card
+has stopped the miner exits so the rig's watchdog restarts it, which is the only thing that does clear it.
+
+### Fixed in 0.9.8 - pearlhash.io and other strict v2 pools
 * **A pool message can no longer crash the miner.** On `neb-eu-1.pearlhash.io:10001` a job field arrives as a string
   where LIFEminer read a number, and the uncaught JSON error terminated the process. Every numeric job field now
   accepts a JSON number, a decimal string or a hex string, and any message LIFEminer cannot read is logged and skipped
@@ -87,13 +97,13 @@ LuckyPool (`*.lproute.com:3370`) speaks the repository's `neb-pool/1` with its o
 NEB's share comparison is **inclusive**: an attempt is a share when its combined ticket is *at most* the target.
 0.9.0 compared strictly, so the startup selftest rejected every GPU with "combined ticket mismatch (5 reported,
 4 expected)" and NEB would not start. The kernels themselves were correct - every GPU matched the reference digests
-exactly. **Use 0.9.8; 0.9.0 is superseded.**
+exactly. **Use 0.9.9; 0.9.0 is superseded.**
 
 ### HiveOS flight sheet for NEB
 | Field | Value |
 |---|---|
 | Miner name | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.8/lifeminer-0.9.8.tar.gz` |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.9.9/lifeminer-0.9.9.tar.gz` |
 | Hash algorithm | `nebhash` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` (your `neb1...` address) |
 | Pool URL | `neb.2miners.com:9494` |
