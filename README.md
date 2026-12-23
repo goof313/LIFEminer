@@ -43,9 +43,19 @@ the BLAKE3 of the resulting gradient digests. No floating point anywhere, so eve
   the network on the GPU, and one that works from a table of per-sample gradients: the host evaluates each sample
   once per model and an attempt adds its sixteen rows. The table kernel is about a hundred times less GPU work per
   attempt for bit-identical tickets, and is what LIFEminer uses (`--neb-kernel scan` for the other one). Measured on
-  a six-GPU rig, the table kernel took it from **20 kH/s to 3.38 MH/s** - 168 times - at 713 W, or about 4.7 kH per
-  watt: RTX A400 **220 kH/s**, CMP 30HX **570-579 kH/s** each, CMP 40HX **865 kH/s**. Building a table costs about
-  1.5 seconds of CPU per model change, once for the whole rig; the host sits near idle while mining.
+  a six-GPU rig the table kernel took it from **20 kH/s to 3.38 MH/s** - 168 times - at 713 W from the wall.
+  Building a table costs about 1.5 seconds of CPU per model change, once for the whole rig; the host sits near idle
+  while mining (load average 0.26 on a rig board).
+
+| GPU | hashrate | board power | efficiency |
+|---|---|---|---|
+| RTX A400 | 222.5 kH/s | 45 W | 4.9 kH/W |
+| CMP 30HX (each of four) | 572-580 kH/s | 94-96 W | 6.0 kH/W |
+| CMP 40HX | 863.4 kH/s | 143 W | 6.0 kH/W |
+| **rig** | **3.38 MH/s** | 568 W (713 W at the wall) | **6.0 kH/W** |
+
+Efficiency is flat across the CMP cards, so NEB scales with power on them: every card above sits at the power limit
+it was given, not at a clock wall.
 - **Pools:** 2miners, pool.army, k1pool, pearlhash.io, LuckyPool, HeroMiners, Suprnova, AriaBrain. Both stratum
   dialects are handled - `neb-pool/2` with its nineteen-field jobs and `mining.get_model`, and the `neb-pool/1` form
   where the pool pushes the weights and names them in `weights_hashes` - including model deltas, weights sent as hex
