@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0
+- **NEB now uses the per-sample table kernel by default** (`--neb-kernel table`; `scan` for the previous one). The
+  host evaluates each sample once per model and uploads one row per sample; an attempt adds its sixteen rows, clips
+  and hashes - about 26,000 adds instead of 2.9 million multiply-adds, for bit-identical tickets.
+  - verified against the C reference on the CPU (every digest identical, ASAN-clean), and the row tables checked
+    byte for byte against a separate sequential implementation
+  - about 2 s + 1 s of host CPU per model change, parallel across cores, shared by every GPU in the rig
+  - tables are 47.7 MB and 25.2 MB; the previous kernel needed 110 MB of scratch per GPU
+- New `--neb-rowtest` prints the row-table hashes and exits.
+
 ## 0.9.12
 - NEB: bounded the scan kernel's walk over a layer's input sources. The loop indexed a two-element `src` array with
   no limit, so a plan in constant memory that is not what the host uploaded makes it read past that array and build
