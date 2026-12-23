@@ -5,6 +5,7 @@
 <p align="center">
 <a href="releases/v0.11.0"><img alt="download v0.11.0" src="https://img.shields.io/badge/download-v0.11.0-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
+<a href="https://discord.gg/HrK7NfWHCa"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
 </p>
 
 ---
@@ -220,12 +221,21 @@ pool: TLS to us-east.lproute.com [TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384, CN=...,
 A pinned fingerprint changes when the pool renews its certificate, so if a connection suddenly
 stops with a fingerprint mismatch, re-read it before assuming the worst.
 
+## Help and chat
+
+Questions, bug reports, hashrate numbers, pool trouble - come to the Discord:
+
+**https://discord.gg/HrK7NfWHCa**
+
+If a pool will not take your shares, run the miner with `--proto-debug` and bring the log along; it
+prints the pool traffic and usually shows the problem straight away.
+
 ## Dev fee
 LIFEminer mines for the developer **1.5 %** of the time on Quantus and **0.9 %** on Pearl, NEB, Monero and Zecnero.
 This happens in one short window every 100 minutes, on the pool you configured, and the log shows each window.
 The fee is what pays for development; thank you for mining with LIFEminer.
 
 ## Notes
-* Use a pool's plain TCP port; TLS is not supported yet.
+* TLS is supported on every algorithm - see [Encrypted pool connections](#encrypted-pool-connections-tls). Plain TCP ports work as before.
 * LIFEminer is closed source and distributed as binaries only.
-* It contains RandomX (BSD-3-Clause, © tevador; with a small LIFEminer change that makes the Argon2 salt settable at run time, so one build mines both Monero and Zecnero), code ported from CPPminer (MIT, © foolzhz), Pearl Research Labs' zk-pow / pearl-blake3 (ISC) with plonky2 (MIT/Apache-2.0), and the NEB reference implementation and CUDA kernels (Apache-2.0, [SilasEigen/neb](https://github.com/SilasEigen/neb)). See `NOTICE` in every package.
+* It contains RandomX (BSD-3-Clause, © tevador; with a small LIFEminer change that makes the Argon2 salt settable at run time, so one build mines both Monero and Zecnero), code ported from CPPminer (MIT, © foolzhz), Pearl Research Labs' zk-pow / pearl-blake3 (ISC) with plonky2 (MIT/Apache-2.0), the NEB reference implementation and CUDA kernels (Apache-2.0, [SilasEigen/neb](https://github.com/SilasEigen/neb)), and Mbed TLS (Apache-2.0). See `NOTICE` in every package.
