@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.7
+- NEB: new `--neb-stress N` - run the mining launch pattern for N seconds with reference-generated models and no pool,
+  to tell a fault in the launches apart from anything a pool sends. Reports attempts survived and the rate per GPU.
+- NEB: a failed model upload now counts towards the retry and context-rebuild path; before it looped once a second
+  forever once a context had gone bad.
+
 ## 0.9.6
 - NEB: new `--neb-launch N` (attempts per kernel launch, 1-512, default 512). The scratch buffer is sized to it, so
   it is a safe knob for a rig whose scan kernel faults with `an illegal memory access`; try 64.

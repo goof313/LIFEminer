@@ -1,0 +1,4 @@
+94dec9ee85c2b6d11aa5756cb31c4e8c6a6c0a37a2e31f0ec84c935d93237457  LIFEminer-Setup-0.9.7.exe
+41b699065f1e9cd3c8c96c32b7e03b6b473f3c36e1f47b0f52162f8772845114  lifeminer-0.9.7-linux-x64.tar.gz
+32f20ac8fc23efde0c64f720d262adfea45b814bc11cc72a4b05ed3e2c7e2fac  lifeminer-0.9.7-windows-x64.zip
+d89f6a6dc5bbf5bf29a9706a6f9896e897da65450d2956b03ff20b8e23a09150  lifeminer-0.9.7.tar.gz
