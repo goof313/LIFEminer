@@ -1,0 +1,4 @@
+10223cdeb60c0ec944b17d00c986ee677d963fe555a5b19115330d5d1e16fda1  LIFEminer-Setup-0.11.6.exe
+7432a6b4801b878ec9b1063fe7b4ef0197a903d2bfadf66f68825f5a2b03a6d4  lifeminer-0.11.6-linux-x64.tar.gz
+7be526fd79ebc216d208dfc1fe905bc8e6706c42fc3f5d37950da887fc65afce  lifeminer-0.11.6-windows-x64.zip
+82ba350ff0eed41b9d39c03bde5d4a25eeb0c2fe3ff3f1990d9d8fcd155d97f4  lifeminer-0.11.6.tar.gz

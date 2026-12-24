@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.11.6
+- **NEB sample tables are built on the GPU.** One block per sample, in the memory of the card that will use
+  it, so the table never crosses the bus and the host CPU leaves the hot path. On a six-GPU rig with a
+  Celeron G3930 the per-block pause fell from about 1.8 s to about 0.2 s, and all six cards build at once.
+  The rows are byte-identical to the C reference's: verified byte for byte before release, and verified on
+  every start by the GPU selftest, which checks 16 digests and 5 tickets per card against the official code
+  using the table the GPU built. A card that cannot load or run the builder falls back to host-built tables
+  with a warning; `--neb-rows-cpu` forces the host path.
+- **NEB `--benchmark` works.** It used to demand `-o` and `-u` and print the usage text, so hashing without
+  a pool was impossible for this algorithm no matter what the help said.
+- Host-built tables are vectorised, for the fallback path and for machines without a GPU: AVX-512 2.4x,
+  AVX2 1.9x, SSE4.1 1.7x, chosen from what the CPU reports. Identical tables on every path, and the miner
+  logs the processor and the path it took.
+- CPU capability is read with CPUID directly; `__builtin_cpu_supports` reported no AVX2 on a CPU that has
+  it under this build, which would have shipped the slow path silently.
+- NEB: a LINEAR layer's gradient was computed for every sample and discarded, because the table stores that
+  layer's factors rather than the outer product. It is no longer computed.
+- `--neb-rows N` builds the table from the first N samples only, to measure what the table reads cost. It
+  is a benchmark experiment and the miner refuses to mine with it.
+
 ## 0.11.3
 - **Pearl now builds for Windows**, so all five algorithms run from every package. Earlier Windows builds
   accepted `-a pearl` and then pointed you at the Linux or HiveOS package.

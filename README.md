@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="releases/v0.11.3"><img alt="download v0.11.3" src="https://img.shields.io/badge/download-v0.11.3-2ea043?style=for-the-badge"></a>
+<a href="releases/v0.11.6"><img alt="download v0.11.6" src="https://img.shields.io/badge/download-v0.11.6-2ea043?style=for-the-badge"></a>
 <img alt="platforms" src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20HiveOS-1f6feb?style=for-the-badge">
 <a href="https://discord.gg/HrK7NfWHCa"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
 </p>
@@ -29,7 +29,7 @@ Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tun
 - **Startup check:** each GPU's kernels are checked against the official Pearl code before mining.
 - **Every share is verified before it's sent:** it's rebuilt and checked with the official Pearl verifier, so bad shares never reach the pool.
 - **Picks the fastest kernel per GPU at startup:** integer-multiply kernels on CMP cards, which beat dp4a there because the CMP firmware throttles it, and int8 tensor cores on RTX / A-series cards. Measured: CMP 30HX 2.2 TH/s, CMP 40HX 3.3 TH/s, RTX A400 7.4 TH/s.
-- **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. Pearl runs on Windows, Linux and HiveOS as of v0.11.3; the Windows build has been linked and checked but not yet run on a Windows machine with an NVIDIA card, so please report anything odd.
+- **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. Pearl runs on Windows, Linux and HiveOS as of v0.11.6; the Windows build has been linked and checked but not yet run on a Windows machine with an NVIDIA card, so please report anything odd.
 
 **NEB:** every attempt is one deterministic integer **training step** of the neural network the chain itself owns -
 two convolution branches over real Kepler and TESS exoplanet signals, 26,000 weights in -8..7 - and the ticket is
@@ -74,22 +74,22 @@ Needs about 2.5 GB of free memory, like Monero. Each hash is heavier than Monero
 
 ## Download
 
-Latest: **v0.11.3** ([release notes](releases/v0.11.3/RELEASE_NOTES.md)). Click a file to download it:
+Latest: **v0.11.6** ([release notes](releases/v0.11.6/RELEASE_NOTES.md)). Click a file to download it:
 
 | File | For |
 |---|---|
-| [`LIFEminer-Setup-0.11.3.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.3/LIFEminer-Setup-0.11.3.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
-| [`lifeminer-0.11.3-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.3/lifeminer-0.11.3-windows-x64.zip) | Windows portable |
-| [`lifeminer-0.11.3-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.3/lifeminer-0.11.3-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
-| [`lifeminer-0.11.3.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.3/lifeminer-0.11.3.tar.gz) | HiveOS custom miner |
-| [`SHA256SUMS.txt`](releases/v0.11.3/SHA256SUMS.txt) | Checksums |
+| [`LIFEminer-Setup-0.11.6.exe`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.6/LIFEminer-Setup-0.11.6.exe) | Windows installer (no admin needed; Start-menu shortcuts and an uninstaller) |
+| [`lifeminer-0.11.6-windows-x64.zip`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.6/lifeminer-0.11.6-windows-x64.zip) | Windows portable |
+| [`lifeminer-0.11.6-linux-x64.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.6/lifeminer-0.11.6-linux-x64.tar.gz) | Linux (any x86-64 distro with glibc 2.17+), includes `install.sh` |
+| [`lifeminer-0.11.6.tar.gz`](https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.6/lifeminer-0.11.6.tar.gz) | HiveOS custom miner |
+| [`SHA256SUMS.txt`](releases/v0.11.6/SHA256SUMS.txt) | Checksums |
 
 Older versions are on the [Releases](../../releases) page.
 
 ## Quick start
 
 ### Windows
-1. Run `LIFEminer-Setup-0.11.3.exe`, or unzip the portable zip.
+1. Run `LIFEminer-Setup-0.11.6.exe`, or unzip the portable zip.
 2. Edit `start-neb.bat`, `start-monero.bat` or `start-quantus.bat` and put in your wallet.
 3. Double-click the file. The installer also adds Start-menu shortcuts.
 
@@ -98,7 +98,7 @@ Older versions are on the [Releases](../../releases) page.
 
 ### Linux
 ```bash
-tar xzf lifeminer-0.11.3-linux-x64.tar.gz && cd lifeminer-0.11.3-linux
+tar xzf lifeminer-0.11.6-linux-x64.tar.gz && cd lifeminer-0.11.6-linux
 nano start-neb.sh             # or start-monero.sh / start-pearl.sh: put in your wallet
 ./start-neb.sh
 # or install to /opt/lifeminer, with an optional systemd service:
@@ -111,7 +111,7 @@ Create a flight sheet with **Miner → Custom → Setup Miner Config**:
 | Field | Quantus | Monero |
 |---|---|---|
 | Miner name | `lifeminer` | `lifeminer` |
-| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.3/lifeminer-0.11.3.tar.gz` | same |
+| Installation URL | `https://github.com/goof313/LIFEminer/raw/main/releases/v0.11.6/lifeminer-0.11.6.tar.gz` | same |
 | Hash algorithm | `quantus` | `randomx` |
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` | `%WAL%` |
 | Pool URL | your Quantus pool | e.g. `pool.supportxmr.com:3333` |
