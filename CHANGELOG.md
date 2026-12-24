@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.11.8
+- **NEB measures attempts per launch on each card** instead of using one default for every GPU. It runs
+  right after the selftest, while the models are already on the card: 1.5 s of warm-up then 2.5 s of timing
+  per candidate from 4,096 to 65,536, fastest kept, saved to `lifeminer-neb-tune.txt` so it costs about
+  20 s once. `--neb-tune` measures again, `--no-neb-tune` keeps the defaults, and passing `--neb-batch` or
+  `--neb-launch` turns it off. The warm-up is the point: a card whose memory has dropped to its idle clock
+  benchmarks several times slower than the same card under load.
+- **Each card's core and memory clock, and its power draw, are logged** beside its banner line, read
+  through NVML and best-effort - nothing is said about clocks if NVML is unavailable. A log that does not
+  record the clocks cannot be compared with another one.
+
 ## 0.11.6
 - **NEB sample tables are built on the GPU.** One block per sample, in the memory of the card that will use
   it, so the table never crosses the bus and the host CPU leaves the hot path. On a six-GPU rig with a
