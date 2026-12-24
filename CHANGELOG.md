@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11.3
+- **Pearl now builds for Windows**, so all five algorithms run from every package. Earlier Windows builds
+  accepted `-a pearl` and then pointed you at the Linux or HiveOS package.
+- **NEB sample tables build about twice as fast.** The per-sample gradient is vectorised and the miner
+  picks the widest instruction set the CPU actually has: AVX-512 2.4x, AVX2 1.9x, SSE4.1 1.7x, otherwise
+  unchanged. Every path produces byte-identical tables, verified against the untouched reference over all
+  13,404 real samples of slot 0 and five random models; the row hashes do not move. On a six-GPU rig with
+  a Celeron G3930 the per-block pause fell from ~3.2 s to ~1.4 s.
+- The miner logs the processor and the path chosen, and `LM_NEB_SIMD=scalar|sse|avx2` forces a narrower
+  one so the paths can be compared on a single machine. It can only lower what the CPU reports.
+- CPU capability is read with CPUID directly. `__builtin_cpu_supports` reported no AVX2 on a CPU that has
+  it under this build, which would have shipped the slow path silently.
+- NEB: a LINEAR layer's gradient was computed for every sample and thrown away, since the sample table
+  stores that layer's factors rather than the outer product. It is no longer computed.
+
 ## 0.11.0
 - **NEB: fixed the sample-table cache evicting the table the miner was using.** The cache was a map keyed
   `slot:modelhash` and trimmed by erasing its first entry, which is the lexicographically smallest key -
