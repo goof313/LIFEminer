@@ -29,7 +29,7 @@ Each GPU is auto-tuned on first start, and the result is saved in `lifeminer-tun
 - **Startup check:** each GPU's kernels are checked against the official Pearl code before mining.
 - **Every share is verified before it's sent:** it's rebuilt and checked with the official Pearl verifier, so bad shares never reach the pool.
 - **Picks the fastest kernel per GPU at startup:** integer-multiply kernels on CMP cards, which beat dp4a there because the CMP firmware throttles it, and int8 tensor cores on RTX / A-series cards. Measured: CMP 30HX 2.2 TH/s, CMP 40HX 3.3 TH/s, RTX A400 7.4 TH/s.
-- **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. *Pearl runs on Linux and HiveOS for now; Windows support comes in a later release.*
+- **Pools:** AlphaPool, Kryptex and Suprnova, using the standard Pearl stratum. Pearl runs on Windows, Linux and HiveOS as of v0.11.3; the Windows build has been linked and checked but not yet run on a Windows machine with an NVIDIA card, so please report anything odd.
 
 **NEB:** every attempt is one deterministic integer **training step** of the neural network the chain itself owns -
 two convolution branches over real Kepler and TESS exoplanet signals, 26,000 weights in -8..7 - and the ticket is
